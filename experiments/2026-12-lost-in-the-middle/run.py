@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 import gzip, json, random
 from pathlib import Path
+import re, string
 
 load_dotenv()
 client = OpenAI()
@@ -51,6 +52,22 @@ def build_prompt(row):
     documents = "\n".join(doc_lines)
 
     return f"{instruction}\n\n{documents}\n\nQuestion: {row['question']}\nAnswer:"
+
+
+# Normalization from Liu et al. (SQuAD evaluation script)
+def normalize_answer(s):
+    s = s.lower()
+    s = "".join(ch for ch in s if ch not in set(string.punctuation))
+    s = re.sub(r"\b(a|an|the)\b", " ", s)
+    return " ".join(s.split())
+
+def is_correct(reply, answers):
+    reply = normalize_answer(reply)
+    answers = [normalize_answer(answer) for answer in answers]
+    for answer in answers:
+        if answer in reply:
+            return True
+    return False
 
 
 SETTINGS = {
