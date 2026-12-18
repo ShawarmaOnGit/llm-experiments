@@ -36,6 +36,23 @@ for gold in GOLDS:
 (Path(__file__).parent / "indices.json").write_text(json.dumps({"seed": SEED, "indices": indices}))
 
 
+def build_prompt(row):
+    """
+    Each value in doc_lines is a document. It's then stapled with a newline later.
+    """
+    instruction = (
+        "Write a high-quality answer for the given question using only "
+        "the provided search results (some of which might be irrelevant)."
+    )
+
+    doc_lines = []
+    for j, doc in enumerate(row["ctxs"], start=1):
+        doc_lines.append(f"Document [{j}](Title: {doc['title']}) {doc['text']}")
+    documents = "\n".join(doc_lines)
+
+    return f"{instruction}\n\n{documents}\n\nQuestion: {row['question']}\nAnswer:"
+
+
 SETTINGS = {
     "gpt-4o-mini": {"temperature": 0, "max_tokens": 50},
     "gpt-6-luna":  {"temperature": 0, "reasoning_effort": "none", "max_completion_tokens": 50},
