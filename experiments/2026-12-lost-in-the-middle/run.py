@@ -3,9 +3,15 @@ from openai import OpenAI
 import gzip, json, random
 from pathlib import Path
 import re, string
+from tqdm import tqdm
 
 load_dotenv()
-client = OpenAI()
+client = OpenAI(timeout=60)
+
+SETTINGS = {
+    "gpt-4o-mini": {"temperature": 0, "max_tokens": 50},
+    "gpt-6-luna":  {"temperature": 0, "reasoning_effort": "none", "max_completion_tokens": 50},
+}
 
 GOLDS = [0, 4, 9, 14, 19]
 N_QUESTIONS = 500
@@ -69,8 +75,57 @@ def is_correct(reply, answers):
             return True
     return False
 
+# API Loop:
 
-SETTINGS = {
-    "gpt-4o-mini": {"temperature": 0, "max_tokens": 50},
-    "gpt-6-luna":  {"temperature": 0, "reasoning_effort": "none", "max_completion_tokens": 50},
-}
+import time
+
+HERE = Path(__file__).parent
+MODELS = ["gpt-4o-mini", "gpt-6-luna"]
+OUT = HERE / "outputs" / "raw.jsonl"
+OUT.parent.mkdir(exist_ok=True)
+
+CLOSEDBOOK_TEMPLATE = "Question: {question}\nAnswer:"
+
+def call_model(model, prompt):
+    for attempt in range(5):
+        try:
+            r = client.chat.completions.create(
+                model=model,
+                messages=[{"role": "user", "content": prompt}],
+                **SETTINGS[model],
+            )
+            return r.choices[0].message.content or "", r.usage.prompt_tokens, r.usage.completion_tokens
+        except Exception as e:
+            wait = 2 ** attempt
+            print(f"  error ({e}); retrying in {wait}s")
+            time.sleep(wait)
+    raise RuntimeError("5 failures in a row; stopping")
+
+def already_done():
+    if not OUT.exists():
+        return set()
+    with open(OUT) as f:
+        return {(r["model"], r["gold"], r["i"]) for r in map(json.loads, f)}
+
+def run(question_ids):
+    done = already_done()
+    with open(OUT, "a") as f:
+        for model in MODELS:
+            for gold in GOLDS + ["closed"]:
+                for i in tqdm(question_ids, desc=f"{model} gold={gold}"):
+                    if (model, gold, i) in done:
+                        continue
+                    row = all_rows[0][i] if gold == "closed" else all_rows[gold][i]
+                    prompt = (CLOSEDBOOK_TEMPLATE.format(question=row["question"]) 
+                              if gold == "closed" else build_prompt(row))
+                    reply, tin, tout = call_model(model, prompt)
+                    f.write(json.dumps({
+                        "model": model, "gold": gold, "i": i,
+                        "reply": reply, "answers": row["answers"],
+                        "correct": is_correct(reply, row["answers"]),
+                        "tokens_in": tin, "tokens_out": tout,
+                    }) + "\n")
+                    f.flush()
+                print(f"{model} gold={gold}: done")
+
+run(indices[:20])
