@@ -9,8 +9,8 @@ load_dotenv()
 client = OpenAI(timeout=60)
 
 SETTINGS = {
-    "gpt-4o-mini": {"temperature": 0, "max_tokens": 50},
-    "gpt-6-luna":  {"temperature": 0, "reasoning_effort": "none", "max_completion_tokens": 50},
+    "gpt-4o-mini": {"temperature": 0, "max_tokens": 100},
+    "gpt-6-luna":  {"temperature": 0, "reasoning_effort": "none", "max_completion_tokens": 100},
 }
 
 GOLDS = [0, 4, 9, 14, 19]
@@ -128,4 +128,6 @@ def run(question_ids):
                     f.flush()
                 print(f"{model} gold={gold}: done")
 
-run(indices[:20])
+
+if __name__ == "__main__":
+    run(indices)
