@@ -1,13 +1,21 @@
-### Thu Dec 18: Set up the models and prompt
+### Fri Dec 18: Set up the models and prompt
 - Luna needs `max_completion_tokens` and accepts temperature 0 only with `reasoning_effort="none"`. Also, 4o-mini rejects `reasoning_effort`.
 - All five files (gold @ 0, 4, 9, 14, 19) held the same 2,655 questions in the same order (test_data.py).
 - Decided to do signed gaps and bootstrap on whole rows for gold @ 0 and 10.
 
-### Fri Dec 19: Run the API requests
+### Sat Dec 19: Run the API requests
 - Replies were long, so I raised the cap to 100 tokens.
 - One request hung, so I added `timeout=60` inside of `OpenAI()`.
 - Kept Liu's grader even though it misses "hit points or health points" style answers.
 - Full run: 6,000 rows in about 3 hours, ran sequentially
+
+
+### Sun Dec 20: Write conclusions about runs and do the bootstrap
+- My initial predictions were that GPT-6 Luna drops at most by 10 points when gold is placed in position 1 vs 10. I was correct on this as GPT-6 Luna dropped by ~4.8 points when putting the gold at the beginning vs middle. However, I also predicted that GPT-4o Mini would drop by about 20 points, similar to the paper's GPT-3.5 Turbo. I was wrong and it looked like GPT-4o Mini only dropped by 4.8 points, so there was a large 15 point miss. 
+- Furthermore, my closed-book accuracy predictions were that Luna would be at 70% and gpt-4o-mini at 60%. I was wrong for Luna, which in reality is 58.0 points and gpt-4o-mini at 58.2%. I was pretty closed to gpt-4o-mini.
+- I also said that GPT-6 Luna would be clearly above GPT-4o Mini, but in reality they are a tie in closed-book (58.0 vs 58.2) and the same 4.8 points gap between the beginning and middle, so not far off. 
+- Interesting: A 2024 small model (GPT-4o Mini) barely showed lost-in-the-middle effect that GPT-3.5 showed in 2022 (about 22 points). Luna, from 2026, shows the same small effect. Looks like the effect was kinda gone since 2024 and Luna didn't help.
+
 
 ### Surprises
 - After running, I found out that 34% of 4o-mini hit the cap (1,062/3000) and 2% of 6 Luna (60/3000). 4o-mini hit the cap far more often than Luna. (100 token cap)
@@ -21,3 +29,5 @@
     * Luna had an accuracy of 12 points less than my prediction.
     * I was wrong about how Luna would do at least as good as 4o-mini, but they're almost equivalent.
     * I thought that Luna had more and better training data, so it would memorized the questions and answers, but it had only 58% accuracy. This highlights the importance of having data and context when answering questions.
+
+
