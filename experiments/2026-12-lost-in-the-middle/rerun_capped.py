@@ -6,16 +6,16 @@ import run
 
 HERE = Path(__file__).parent
 RAW = HERE / "outputs" / "raw.jsonl"
-BACKUP = HERE / "outputs" / "raw_cap100.jsonl"
+BACKUP = HERE / "outputs" / "raw_cap300.jsonl"
 if not BACKUP.exists():
     shutil.copy(RAW, BACKUP)
 
 rows = [json.loads(l) for l in open(BACKUP)]
-todo = [k for k, r in enumerate(rows) if r["tokens_out"] >= 100]
-print(len(todo), "capped rows to rerun")        # should print about 1062
+todo = [k for k, r in enumerate(rows) if r["tokens_out"] >= 300]
+print(len(todo), "capped rows to rerun")        # should print about 77
 
-run.SETTINGS["gpt-4o-mini"]["max_tokens"] = 300
-run.SETTINGS["gpt-6-luna"]["max_completion_tokens"] = 300
+run.SETTINGS["gpt-4o-mini"]["max_tokens"] = 500
+run.SETTINGS["gpt-6-luna"]["max_completion_tokens"] = 500
 
 def redo(k):
     r = rows[k]
