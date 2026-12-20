@@ -108,6 +108,15 @@ def already_done():
         return {(r["model"], r["gold"], r["i"]) for r in map(json.loads, f)}
 
 def run(question_ids):
+    """
+    Simply: We are running both models (4o-min and 6 Luna) thru 5 gold positions + closed
+    for 500 questions we randomly picked, which are fixed and recorded. If it's a closed
+    book question, we send just the question with no documents along. However, if it's a
+    gold position question, we send a full prompt with instructions and surrounding context.
+    We save them in a JSONL file and write to disk immediately so we can pick back up where 
+    we left off just in case there was a stop. And we store a bunch of things in the file, 
+    including whether the model got it right and tokens in/out.
+    """
     done = already_done()
     with open(OUT, "a") as f:
         for model in MODELS:
