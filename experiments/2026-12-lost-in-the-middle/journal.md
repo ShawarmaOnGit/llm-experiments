@@ -24,7 +24,7 @@
     * I notice that both models' accuracy decline to the 15th document and then a small rise for 4o-mini at the 20th within the noise.
 
 ### Surprises
-- After running, I found out that 34% of 4o-mini hit the cap (1,062/3000) and 2% of 6 Luna (60/3000). 4o-mini hit the cap far more often than Luna. (100 token cap)
+- After running (Capped at 100 tokens at first run), I found out that 34% of 4o-mini hit the cap (1,062/3000) and 2% of 6 Luna (60/3000). 4o-mini hit the cap far more often than Luna. (100 token cap)
     * 4o-mini had an average token count of 73 (almost double) vs 6 Luna of 38
     * 4o-mini is left skewed (-0.54), so most values are high (token count)
     * 6 Luna is right skewed (1.19), so most values are low   (token count)
