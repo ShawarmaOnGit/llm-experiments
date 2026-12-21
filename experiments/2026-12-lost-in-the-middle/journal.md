@@ -15,10 +15,13 @@
 - Furthermore, my closed-book accuracy predictions were that Luna would be at 70% and gpt-4o-mini at 60%. I was wrong for Luna, which in reality is 58.0 points and gpt-4o-mini at 58.2%. I was pretty closed to gpt-4o-mini.
 - I also said that GPT-6 Luna would be clearly above GPT-4o Mini, but in reality they are a tie in closed-book (58.0 vs 58.2) and the same 4.8 points gap between the beginning and middle, so not far off. 
 - **Interesting**: A 2024 small model (GPT-4o Mini) barely showed lost-in-the-middle effect that GPT-3.5 showed in 2022 (about 22 points). Luna, from 2026, shows the same small effect. Looks like the effect was kinda gone since 2024 and Luna didn't help.
+    * **Update**: My confidence interval of 2 to 7 points doesn't include 0, so the effect is smaller, not gone.
 - **Bootstrap Observation**:
     * 4o-mini gap: 0.048  |  95% interval [0.022, 0.074] -> On average, the gap is 4.8 points between position 0 and 9, but the true gap is somewhere between 2 and 7 points.
     * Luna gap: 0.048     |  95% interval [0.024, 0.072] -> On average, the gap is 4.8 points between position 0 and 9, but the true gap is somewhere between 2 and 7 points.
     * Difference: 0.001   |  95% interval [-0.030, 0.034] -> This came from 4o-mini - 6-Luna. If it's -3 points, that means Luna drops 3 points more than 4o-mini, and vice versa. Because 0 is inside, we can't pick one. We can say that if there is a difference, it's no bigger than about 3 points. Compared this to my prediciton, I said 4o-Mini would drop 10 points more than 6-Luna, which would be +0.1 points, which is not on the interval, so that's ruled out.
+- **Graph Observation**:
+    * I notice that both models' accuracy decline to the 15th document and then a small rise for 4o-mini at the 20th within the noise.
 
 ### Surprises
 - After running, I found out that 34% of 4o-mini hit the cap (1,062/3000) and 2% of 6 Luna (60/3000). 4o-mini hit the cap far more often than Luna. (100 token cap)

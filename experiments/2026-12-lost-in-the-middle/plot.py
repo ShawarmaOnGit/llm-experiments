@@ -50,12 +50,12 @@ lun1 = acc[("gpt-6-luna", 0)].mean()
 ax.annotate("Best with the answer first", (x[0], lun1), xytext=(12, 30),
             textcoords="offset points", color=INK, fontsize=10,
             arrowprops=dict(arrowstyle="-", color=GREY, lw=0.8))
-ax.text(x[2] + 0.5, 0.625, "Both keep falling until the 15th; only 4o-mini edges back up at the 20th",
+ax.text(x[2] + 0.5, 0.625, "Most of the drop is done by the 10th position",
         color=INK, fontsize=10, ha="center", va="center")
 
 closed = np.mean([acc[(m, "closed")].mean() for m in MODELS])
 ax.axhline(closed, color="#A39C91", ls=(0, (4, 3)), lw=1.3, zorder=1)
-ax.text(x[-1] + 1.25, closed + 0.006, f"No documents: {closed:.0%}",
+ax.text(x[-1] + 1.25, closed + 0.006, f"No documents (both models): {closed:.0%}",
         color="#6B655D", fontsize=10, style="italic", ha="right", va="bottom")
 
 ax.set_xticks(x)
@@ -74,14 +74,14 @@ ax.spines[["left", "bottom"]].set_color(GREY)
 
 fig.add_artist(Rectangle((0.06, 0.965), 0.07, 0.012, transform=fig.transFigure,
                          color="#426D65", lw=0))
-fig.text(0.06, 0.925, "Both models lose about 5 points once the answer is not first",
+fig.text(0.06, 0.925, "Both models lose about 5 points by the 10th position",
          fontsize=14, fontweight="bold", color=INK, ha="left")
-fig.text(0.06, 0.885, "Accuracy by position of the answer document. 500 questions, 20 documents each.",
+fig.text(0.06, 0.88, "Accuracy by position of the answer document. 500 questions, 20 documents each.",
          fontsize=10.5, color="#3A3A3A", ha="left")
-fig.text(0.06, 0.855, "Dashed line: score with no documents. Lines: 95% bootstrap intervals.",
-         fontsize=9.5, color=GREY, ha="left", style="italic")
-fig.text(0.06, 0.02, "Data: Natural Questions, setup from Liu et al. (2023).",
-         fontsize=9, color=GREY, ha="left")
-fig.subplots_adjust(top=0.82, left=0.10, right=0.97, bottom=0.16)
+fig.text(0.06, 0.055, "Bars are 95% intervals per position. The paired 1st-vs-10th gap is 2 to 7 points for both models.",
+         fontsize=8.5, color=GREY, ha="left")
+fig.text(0.06, 0.025, "Data: Natural Questions, setup from Liu et al. (2023). Dashed line: no-documents score, average of both models.",
+         fontsize=8.5, color=GREY, ha="left")
+fig.subplots_adjust(top=0.84, left=0.10, right=0.97, bottom=0.20)
 fig.savefig(HERE / "accuracy_by_position.png", facecolor=BG)
 print("saved accuracy_by_position.png")
