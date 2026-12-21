@@ -21,13 +21,13 @@
     * Luna gap: 0.048     |  95% interval [0.024, 0.072] -> On average, the gap is 4.8 points between position 0 and 9, but the true gap is somewhere between 2 and 7 points.
     * Difference: 0.001   |  95% interval [-0.030, 0.034] -> This came from 4o-mini - 6-Luna. If it's -3 points, that means Luna drops 3 points more than 4o-mini, and vice versa. Because 0 is inside, we can't pick one. We can say that if there is a difference, it's no bigger than about 3 points. Compared this to my prediciton, I said 4o-Mini would drop 10 points more than 6-Luna, which would be +0.1 points, which is not on the interval, so that's ruled out.
 - **Graph Observation**:
-    * I notice that both models' accuracy decline to the 15th document and then a small rise for 4o-mini at the 20th within the noise.
+    * Most of the drop is done by the 10th document (4o-mini 76.4% → 71.6%, Luna 75.8% → 71.0%). From the 10th to the 15th it's only 1.4 points for 4o-mini and 0.6 for Luna, which is flat within the noise. 4o-mini edges back up at the 20th (72.2%) and Luna stays flat (70.6%), so it's mostly a "first is best" pattern, not a U-shape.
 
 ### Surprises
-- After running (Capped at 100 tokens at first run), I found out that 34% of 4o-mini hit the cap (1,062/3000) and 2% of 6 Luna (60/3000). 4o-mini hit the cap far more often than Luna. (100 token cap)
-    * 4o-mini had an average token count of 73 (almost double) vs 6 Luna of 38
-    * 4o-mini is left skewed (-0.54), so most values are high (token count)
-    * 6 Luna is right skewed (1.19), so most values are low   (token count)
+- After running (Capped at 100 tokens at first run), I found out that 34% of 4o-mini hit the cap (1,013/3000) and 2% of 6 Luna (49/3000), 1,062 rows in total. 4o-mini hit the cap far more often than Luna. (100 token cap)
+    * On the final data (500 token cap, nothing hits it), 4o-mini averaged 96.7 tokens (median 77) vs 6 Luna 37.9 (median 33), so about 2.5x longer
+    * Both are right skewed (4o-mini +1.96, Luna +1.49): most replies are short with a long tail of long ones
+    * The earlier numbers (mean 73, 4o-mini left skewed at -0.54) came from the 100 token run, where a third of 4o-mini's replies were cut off at 100, so they were an artifact of the cap
     * This may be due to the length bias in RLHF for earlier models (**hypothesis, not tested**).
     * Note: Luna ran with `reasoning_effort="none"`. We don't know how that affects its length.
 
