@@ -12,3 +12,12 @@ Luna 70%, gpt-4o-mini 60%.
 **Why:** I believe that Luna has compressed the underlying facts of the questions in its weights from its training, so it should get a higher baseline accuracy around 70%. Meanwhile GPT-4o Mini is a smaller model, so its weights may not have the underlying facts like Luna does, so it'll underform than Luna.
 
 **I'm wrong if:** Luna's closed-book accuracy is outside [65, 75] points, or 4o-mini's closed-book accuracy is outside [55, 65], or if mini does better than Luna for some reason. Still not sure what to do if they both are the same at certain points.
+
+## Pokes
+### Poke 1: Rescore - Does the 5-point drop survive Liu's real grading rule (first line only)?
+**Prediction:** I think that by going with Liu's grading rule, there will be a bigger drop in the gap, about 10 points. More specifically, I expect gpt-4o Mini to have the biggest change since it's more verbose in general and so we end up not looking at the later parts which could have the answer. 
+**Note:** Another AI already ran this and rescored this. I didn't read its answers closely.
+
+**Why:** Since we're looking at only the first lines, we are ignoring the fact that the correct answer could be in the later lines as well, given that older models like gpt-4o mini are verbose. This will result in a clear accuracy drop.
+
+**I'm wrong if:** If the drop is greater than 10% or if it's less than a 5-point drop. If it's less than a 5-point drop, it would mean that this does better than the more stricter check I have which checks the full response for the answer.
