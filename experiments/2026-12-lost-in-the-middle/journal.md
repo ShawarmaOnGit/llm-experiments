@@ -23,6 +23,13 @@
 - **Graph Observation**:
     * Most of the drop is done by the 10th document (4o-mini 76.4% → 71.6%, Luna 75.8% → 71.0%). From the 10th to the 15th it's only 1.4 points for 4o-mini and 0.6 for Luna, which is flat within the noise. 4o-mini edges back up at the 20th (72.2%) and Luna stays flat (70.6%), so it's mostly a "first is best" pattern, not a U-shape.
 
+
+### Mon Dec 21: Rescore using the paper's rule (first line)
+- Today, I rescored using the paper's rule of looking for the answer only in the first line rather than the full text and at 100 tokens. I predicted that the gap would increase to about 10 points, specifically gpt-4o Mini to have the biggest change since it's more verbose in general and so we end up not looking at the later parts which could have the answer.
+- Result: The 100 token first line gaps for the 2 models were 5.2 and 5.0 points (4o-mini and Luna, respectively). I missed it by 5 points.
+- For 4o-mini, we can conclude that first line grading takes away more correct answers at 1st position than at 10th position, but the lost in the middle effect is still there regardless.
+
+
 ### Surprises
 - After running (Capped at 100 tokens at first run), I found out that 34% of 4o-mini hit the cap (1,013/3000) and 2% of 6 Luna (49/3000), 1,062 rows in total. 4o-mini hit the cap far more often than Luna. (100 token cap)
     * On the final data (500 token cap, nothing hits it), 4o-mini averaged 96.7 tokens (median 77) vs 6 Luna 37.9 (median 33), so about 2.5x longer
@@ -36,4 +43,4 @@
     * I was wrong about how Luna would do at least as good as 4o-mini, but they're almost equivalent.
     * I thought that Luna had more and better training data, so it would memorized the questions and answers, but it had only 58% accuracy. This highlights the importance of having data and context when answering questions.
 
-
+- After rescoring using the paper's rule (first line), 4o-mini's gap shrank under first-line grading. This is because the accuracy for first position decreased more than the accuracy for the 10th position. It's like a staircase if the higher person went down more than the lower person going down, then overall their gap is closer. So, we can conclude that first line grading takes away more correct answers from 1st position than 10th position, hence the smaller gap.
