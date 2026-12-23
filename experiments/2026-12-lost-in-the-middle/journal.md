@@ -32,6 +32,39 @@
 ### Tues Dec 22: Poke 2 - Fake-answer swap
 - We know that during the closed book test, no documents were sent so that was purely from memory. The question now is with the documents, the model has access to its memory and documents, so does it still use the documents or answer from memory? The best way to test this is to make the document and memory disagree and then see which one the answer matches. 
 
+### Wed Dec 23: Poke 3 - Knew vs didn't know
+- When a model doesn't know the answer, it would rely on the documents to find the answer. So the question is does the position of the document affect when the model knew the answer than when it didn't?
+- Result: Inconclusive, though it does lean slightly towards the side when the model didn't know the answer.
+
+### Recap of the pokes
+- **Poke 1:** Is there still a gap using the paper's more strict first line grading?
+    * **Findings:** Yes, the gap still exists (5.2% for 4o-mini and 5.0% for Luna). Also, first-line grading lost more correct answers in 1st position than 10th position, so the gap became a little closer, but the gap still exists.
+
+        | Model       | 1st  | 10th | Gap (95% interval) |
+        |-------------|------|------|--------------------|
+        | gpt-4o-mini | 73.6 | 68.4 | 5.2 (2.6 to 8.0)   |
+        | gpt-6-luna  | 75.6 | 70.6 | 5.0 (2.6 to 7.6)   |
+
+- **Poke 2:** Does the model follow the document less when it's in the middle?
+    * **Findings:** Yes. With just 1 document, the model tends to follow the document more. However, when sent with 20 documents, the model follows the document less and even less when it's later than the 1st.
+
+        | Model       | Alone | 1st of 20 | 10th of 20 | Gap 1st-10th (95% interval) |
+        |-------------|-------|-----------|------------|-----------------------------|
+        | gpt-4o-mini | 73.4  | 47.3      | 36.8       | 10.5 (6.7 to 14.3)          |
+        | gpt-6-luna  | 66.3  | 39.7      | 34.8       | 4.9 (1.8 to 8.0)            |
+
+- **Poke 3:** Does putting the document in the middle hurt more when the model doesn't know it than when it does?
+    * **Findings:** Inconclusive. It leans towards that, but we can't know for sure.
+
+        | Model, pile          | n   | 1st  | 5th  | 10th | 15th | 20th | Gap 1st-10th (95% interval) |
+        |----------------------|-----|------|------|------|------|------|-----------------------------|
+        | 4o-mini, knew it     | 291 | 94.5 | 92.1 | 91.8 | 90.7 | 92.4 | 2.7 (0.0 to 5.5)            |
+        | 4o-mini, didn't know | 209 | 51.2 | 46.4 | 43.5 | 41.6 | 44.0 | 7.7 (3.3 to 12.4)           |
+        | Luna, knew it        | 290 | 96.2 | 93.8 | 92.4 | 92.4 | 90.7 | 3.8 (1.4 to 6.2)            |
+        | Luna, didn't know    | 210 | 47.6 | 44.8 | 41.4 | 40.0 | 42.9 | 6.2 (1.4 to 11.0)           |
+
+        Extra gap when it didn't know: 4o-mini 4.9 (-0.3 to 10.3), Luna 2.4 (-3.0 to 7.9).      
+
 
 ### Surprises
 - After running (Capped at 100 tokens at first run), I found out that 34% of 4o-mini hit the cap (1,013/3000) and 2% of 6 Luna (49/3000), 1,062 rows in total. 4o-mini hit the cap far more often than Luna. (100 token cap)
