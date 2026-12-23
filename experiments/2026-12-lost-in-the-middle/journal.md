@@ -24,10 +24,13 @@
     * Most of the drop is done by the 10th document (4o-mini 76.4% → 71.6%, Luna 75.8% → 71.0%). From the 10th to the 15th it's only 1.4 points for 4o-mini and 0.6 for Luna, which is flat within the noise. 4o-mini edges back up at the 20th (72.2%) and Luna stays flat (70.6%), so it's mostly a "first is best" pattern, not a U-shape.
 
 
-### Mon Dec 21: Rescore using the paper's rule (first line)
+### Mon Dec 21: Poke 1 - Rescore using the paper's rule (first line)
 - Today, I rescored using the paper's rule of looking for the answer only in the first line rather than the full text and at 100 tokens. I predicted that the gap would increase to about 10 points, specifically gpt-4o Mini to have the biggest change since it's more verbose in general and so we end up not looking at the later parts which could have the answer.
 - Result: The 100 token first line gaps for the 2 models were 5.2 and 5.0 points (4o-mini and Luna, respectively). I missed it by 5 points.
 - For 4o-mini, we can conclude that first line grading takes away more correct answers at 1st position than at 10th position, but the lost in the middle effect is still there regardless.
+
+### Tues Dec 22: Poke 2 - Fake-answer swap
+- We know that during the closed book test, no documents were sent so that was purely from memory. The question now is with the documents, the model has access to its memory and documents, so does it still use the documents or answer from memory? The best way to test this is to make the document and memory disagree and then see which one the answer matches. 
 
 
 ### Surprises
