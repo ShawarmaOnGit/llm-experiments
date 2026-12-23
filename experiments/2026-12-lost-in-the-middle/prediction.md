@@ -21,3 +21,10 @@ Luna 70%, gpt-4o-mini 60%.
 **Why:** Since we're looking at only the first lines, we are ignoring the fact that the correct answer could be in the later lines as well, given that older models like gpt-4o mini are verbose. This will result in a clear accuracy drop.
 
 **I'm wrong if:** If the drop is greater than 10% or if it's less than a 5-point drop. If it's less than a 5-point drop, it would mean that this does better than the more stricter check I have which checks the full response for the answer.
+
+### Poke 2: Fake-answer swap
+**Prediction:** For document alone, I think that the model will follow the document more than its memory, more specifically 60% of the time for 4o-mini and 55% of the time for Luna. At the 10th position, the fake-answer share will be 10 points lower than at the 1st for 4o-mini and 5 points lower for Luna.
+
+**Why:** The older models may not check their answers more and go with the users more often.
+
+**I'm wrong if:** The documents follows its memory more often.
